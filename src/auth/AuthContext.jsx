@@ -25,6 +25,7 @@ export function AuthProvider({ children }) {
     if (!response.ok) {
       throw Error(result.message);
     }
+
     setToken(result.token);
   };
 
@@ -46,7 +47,7 @@ export function AuthProvider({ children }) {
   const value = { token, register, login, logout };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
-
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) throw Error("useAuth must be used within AuthProvider");
